@@ -2,7 +2,7 @@
 
 A small Spring Boot + Postgres + React app modeled on a university **course registration and community service** system: students, courses, sections, enrollment rules (capacity, prerequisites, schedule conflicts, waitlists), and community-service hour logging with approval.
 
-**Stack:** Java 21 · Spring Boot 3 · Gradle (Kotlin DSL) · PostgreSQL 16 (Docker Compose) · Spring Data JPA / Hibernate · Flyway · JUnit 5 · Mockito · Testcontainers · springdoc-openapi · Spring Security · React + TypeScript (Vite) · GitHub Actions CI
+**Stack:** Java 21 · Spring Boot 3.5 (upgraded to 4.x in ticket 19) · Gradle (Kotlin DSL) · PostgreSQL 16 (Docker Compose) · Spring Data JPA / Hibernate · Flyway · JUnit 5 · Mockito · Testcontainers · springdoc-openapi · Spring Security · React + TypeScript (Vite) · GitHub Actions CI
 
 **Who writes what:** Ticket #1 (scaffold) is Claude-owned. Every other ticket is written by Brent; Claude explains, answers questions and reviews PRs.
 
@@ -133,3 +133,10 @@ A small Spring Boot + Postgres + React app modeled on a university **course regi
 ### 18. README, architecture notes, and demo  `[docs]`
 **Blocked by:** 12, 14, 16, 17
 **Done when:** the README explains the domain, the architecture (controller → service → repository) and key decisions, and links the Rails→Spring cheat sheet. A short demo GIF or screenshots are included. Ready to show a hiring manager.
+
+### 19. Upgrade to the current Spring Boot release  `[setup]` `[learning]`
+**Blocked by:** 2, 10, 11, 18 (everything else)
+**Goal:** Move from Spring Boot 3.5 to the current 4.x release once the rest of the project is complete and well tested. The test suite is your safety net.
+**Learn:** reading the Boot 4.0 migration guide; what changed (Spring Framework 7, Jackson 3, modularized starters, test-annotation changes); `spring-boot-properties-migrator`; OpenRewrite recipes (optional); upgrading the Gradle wrapper
+**Rails analogy:** a Rails major-version upgrade: the upgrade guide, `rails app:update`, and fixing deprecations until the suite is green
+**Done when:** the app builds on the latest Boot 4.x, `./gradlew test` and CI are green with no deprecation warnings, and `docs/upgrade-notes.md` lists what broke and how you fixed it.
