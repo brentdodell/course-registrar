@@ -1,0 +1,37 @@
+# Settings shared by every profile.
+spring:
+  application:
+    name: course-registrar
+  profiles:
+    default: dev
+  jpa:
+    # Flyway owns the schema; Hibernate only checks that entities match it.
+    hibernate:
+      ddl-auto: validate
+    # Keep the DB session closed outside service methods, so lazy-loading
+    # mistakes fail loudly instead of firing queries from controllers.
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+---
+# Local development against `docker compose up -d`.
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:postgresql://localhost:${DB_PORT:5432}/registrar
+    username: registrar
+    password: registrar
+
+---
+# Automated tests. The datasource comes from Testcontainers, not from here.
+spring:
+  config:
+    activate:
+      on-profile: test
